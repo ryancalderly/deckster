@@ -80,6 +80,14 @@
     .checks li { display: flex; gap: 12px; align-items: flex-start; font-size: 1rem; }
     .checks svg { flex: none; margin-top: 3px; }
 
+    /* Pricing */
+    .pricing { padding: 0 0 104px; text-align: center; }
+    .pricing .eyebrow { margin-bottom: 14px; }
+    .price { display: flex; align-items: baseline; justify-content: center; gap: 8px; }
+    .price strong { font-size: clamp(2.8rem, 6vw, 3.8rem); line-height: 1; letter-spacing: -.04em; font-weight: 750; }
+    .price span { color: var(--muted); font-size: 1.05rem; }
+    .pricing p { margin: 14px auto 0; color: var(--muted); font-size: 1.05rem; max-width: 30rem; }
+
     footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: .88rem; }
     footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 
@@ -87,6 +95,7 @@
       .hero { grid-template-columns: 1fr; gap: 44px; padding: 32px 0 72px; }
       .grid { grid-template-columns: 1fr; }
       .audience-box { grid-template-columns: 1fr; padding: 30px; gap: 28px; }
+      .pricing { padding: 0 0 80px; }
     }
   </style>
 </head>
@@ -160,6 +169,12 @@
           <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#6d5efc"/><path d="M6 10.5l2.5 2.5L14 7.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Follow up with the right people at the right time</li>
         </ul>
       </div>
+    </section>
+
+    <section class="wrap pricing" aria-labelledby="pricing-title">
+      <span class="eyebrow" id="pricing-title">Pricing</span>
+      <div class="price"><strong>$12</strong><span>a month</span></div>
+      <p>Upload your deck, share it with a link, and see who read which slide.</p>
     </section>
   </main>
 
