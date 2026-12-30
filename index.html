@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deckster — See who read which slide of your pitch deck</title>
+  <meta name="description" content="Deckster is for founders who are raising. Upload your pitch deck as a PDF, share it by link, and see who read which slide.">
+  <meta property="og:title" content="Deckster — See who read which slide of your pitch deck">
+  <meta property="og:description" content="For founders who are raising. Upload your deck as a PDF, share it by link, and see who read which slide.">
+  <meta name="theme-color" content="#0b0d12">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c6cff'/%3E%3Crect x='8' y='9' width='16' height='11' rx='2' fill='white'/%3E%3Crect x='11' y='22' width='10' height='2' rx='1' fill='white'/%3E%3C/svg%3E">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --bg: #0b0d12;
+      --panel: #12151d;
+      --line: #222736;
+      --text: #eef0f6;
+      --muted: #9aa1b5;
+      --accent: #7c6cff;
+      --accent-2: #4fd1c5;
+    }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: "";
+      position: fixed; inset: 0; z-index: -1;
+      background:
+        radial-gradient(60rem 30rem at 85% -10%, rgba(124,108,255,.22), transparent 60%),
+        radial-gradient(40rem 25rem at -10% 20%, rgba(79,209,197,.10), transparent 60%);
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    header { padding: 28px 0; }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; letter-spacing: -.01em; text-decoration: none; }
+    .logo-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); display: grid; place-items: center; }
+    .nav-link { color: var(--muted); text-decoration: none; font-size: .95rem; }
+    .nav-link:hover { color: var(--text); }
+
+    .hero { padding: 72px 0 56px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+    .eyebrow { display: inline-block; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 18px; }
+    h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); line-height: 1.08; letter-spacing: -.03em; margin: 0 0 20px; font-weight: 750; }
+    h1 .grad { background: linear-gradient(90deg, #a99cff, var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { font-size: 1.15rem; color: var(--muted); max-width: 34rem; margin: 0 0 32px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 12px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; box-shadow: 0 8px 24px rgba(124,108,255,.35); }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 12px 30px rgba(124,108,255,.45); }
+    .btn:focus-visible, .nav-link:focus-visible, .mail:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+
+    /* Illustration: a deck with per-slide reads */
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: 0 30px 60px rgba(0,0,0,.35); }
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; font-size: .9rem; }
+    .card-head strong { font-weight: 600; }
+    .pill { font-size: .75rem; color: var(--accent-2); border: 1px solid rgba(79,209,197,.35); border-radius: 999px; padding: 3px 10px; }
+    .reader { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: .85rem; color: var(--muted); }
+    .avatar { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, #a99cff, var(--accent-2)); }
+    .slides { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .slide { aspect-ratio: 16 / 10; border-radius: 6px; background: #1a1e2a; border: 1px solid var(--line); position: relative; overflow: hidden; }
+    .slide::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: var(--read, 0%); background: var(--accent); }
+    .slide.read { border-color: rgba(124,108,255,.5); }
+    .legend { display: flex; justify-content: space-between; margin-top: 14px; font-size: .78rem; color: var(--muted); }
+
+    section { padding: 56px 0; }
+    h2 { font-size: 1.8rem; letter-spacing: -.02em; margin: 0 0 12px; }
+    .sub { color: var(--muted); margin: 0 0 36px; max-width: 36rem; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .step { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
+    .num { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(124,108,255,.15); color: #b8adff; font-weight: 700; margin-bottom: 16px; }
+    .step h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .step p { margin: 0; color: var(--muted); }
+
+    .who { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; border-top: 1px solid var(--line); }
+    .who ul { list-style: none; padding: 0; margin: 0; }
+    .who li { padding: 14px 0 14px 30px; border-bottom: 1px solid var(--line); position: relative; color: var(--muted); }
+    .who li::before { content: ""; position: absolute; left: 0; top: 22px; width: 14px; height: 8px; border-left: 2px solid var(--accent-2); border-bottom: 2px solid var(--accent-2); transform: rotate(-45deg); }
+    .who li strong { color: var(--text); font-weight: 600; }
+
+    .contact { text-align: center; padding: 72px 0 88px; }
+    .contact-box { background: linear-gradient(180deg, rgba(124,108,255,.12), rgba(124,108,255,.03)); border: 1px solid rgba(124,108,255,.3); border-radius: 22px; padding: 56px 24px; }
+    .contact .sub { margin: 0 auto 28px; }
+    .mail { display: block; margin-top: 18px; color: var(--muted); font-size: .95rem; text-decoration: none; }
+    .mail:hover { color: var(--text); }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: .88rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding-top: 40px; gap: 40px; }
+      .steps { grid-template-columns: 1fr; }
+      .who { grid-template-columns: 1fr; gap: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#" aria-label="Deckster home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="9" rx="1.5" fill="#fff"/><rect x="4" y="12.5" width="8" height="1.8" rx=".9" fill="#fff"/></svg>
+        </span>
+        Deckster
+      </a>
+      <a class="nav-link" href="#contact">Get in touch</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <span class="eyebrow">For founders who are raising</span>
+        <h1>Know who read <span class="grad">which slide</span> of your pitch deck.</h1>
+        <p class="lead">Upload your deck as a PDF, share it with investors by link, and see exactly who opened it and which slides they read.</p>
+        <a class="btn" href="#contact">Get in touch
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="card" role="img" aria-label="Illustration: a shared pitch deck showing which slides one investor read">
+        <div class="card-head"><strong>Seed deck.pdf</strong><span class="pill">Shared by link</span></div>
+        <div class="reader"><span class="avatar"></span>An investor read 7 of 10 slides</div>
+        <div class="slides">
+          <div class="slide read" style="--read:100%"></div>
+          <div class="slide read" style="--read:100%"></div>
+          <div class="slide read" style="--read:100%"></div>
+          <div class="slide read" style="--read:100%"></div>
+          <div class="slide read" style="--read:100%"></div>
+          <div class="slide read" style="--read:100%"></div>
+          <div class="slide read" style="--read:100%"></div>
+          <div class="slide"></div>
+          <div class="slide"></div>
+          <div class="slide"></div>
+        </div>
+        <div class="legend"><span>Slide 1</span><span>Slide 10</span></div>
+      </div>
+    </div>
+
+    <section id="how">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <p class="sub">Three steps, no setup for the people you share with.</p>
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <h3>Upload your deck</h3>
+            <p>Drop in your pitch deck as a PDF, the same file you already send around.</p>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <h3>Share it by link</h3>
+            <p>Send investors a link instead of an attachment. They open it right in their browser.</p>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <h3>See who read what</h3>
+            <p>Find out who opened your deck and which slides they actually read.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap who">
+        <div>
+          <h2>Built for founders who are raising</h2>
+          <p class="sub">When you're sending your deck to investors, a little signal goes a long way.</p>
+        </div>
+        <ul>
+          <li><strong>Know who's engaged.</strong> See which investors opened your deck.</li>
+          <li><strong>Follow up with context.</strong> Know which slides they read before you call.</li>
+          <li><strong>Sharpen your story.</strong> Spot the slides people never get to.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="contact-box">
+          <h2>Raising? Let's talk.</h2>
+          <p class="sub">Questions, or want to try Deckster for your raise? Drop Ryan a line.</p>
+          <a class="btn" href="mailto:ryan.calderly@gmail.com?subject=Deckster">Email Ryan</a>
+          <a class="mail" href="mailto:ryan.calderly@gmail.com?subject=Deckster">ryan.calderly@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; <span id="y">2025</span> Deckster</span>
+      <a class="nav-link" href="mailto:ryan.calderly@gmail.com?subject=Deckster">ryan.calderly@gmail.com</a>
+    </div>
+  </footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
