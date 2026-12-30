@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Deckster — See who read which slide of your pitch deck</title>
-  <meta name="description" content="Deckster is for founders who are raising. Upload your pitch deck as a PDF, share it by link, and see who read which slide.">
-  <meta property="og:title" content="Deckster — See who read which slide of your pitch deck">
-  <meta property="og:description" content="For founders who are raising. Upload your deck as a PDF, share it by link, and see who read which slide.">
+  <title>Deckster — Coming soon: see who read which slide of your pitch deck</title>
+  <meta name="description" content="Deckster is coming soon, for founders who are raising. You'll upload your pitch deck as a PDF, share it by link, and see who read which slide.">
+  <meta property="og:title" content="Deckster — Coming soon">
+  <meta property="og:description" content="Coming soon, for founders who are raising: upload your deck as a PDF, share it by link, and see who read which slide.">
   <meta name="theme-color" content="#0b0d12">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c6cff'/%3E%3Crect x='8' y='9' width='16' height='11' rx='2' fill='white'/%3E%3Crect x='11' y='22' width='10' height='2' rx='1' fill='white'/%3E%3C/svg%3E">
   <style>
@@ -47,7 +47,9 @@
     .nav-link:hover { color: var(--text); }
 
     .hero { padding: 72px 0 56px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
-    .eyebrow { display: inline-block; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 18px; }
+    .soon { display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 600; color: #d9d4ff; background: rgba(124,108,255,.14); border: 1px solid rgba(124,108,255,.4); border-radius: 999px; padding: 5px 12px; margin-bottom: 18px; }
+    .soon::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 4px rgba(79,209,197,.18); }
+    .eyebrow { display: block; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 18px; }
     h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); line-height: 1.08; letter-spacing: -.03em; margin: 0 0 20px; font-weight: 750; }
     h1 .grad { background: linear-gradient(90deg, #a99cff, var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .lead { font-size: 1.15rem; color: var(--muted); max-width: 34rem; margin: 0 0 32px; }
@@ -83,6 +85,13 @@
     .who li::before { content: ""; position: absolute; left: 0; top: 22px; width: 14px; height: 8px; border-left: 2px solid var(--accent-2); border-bottom: 2px solid var(--accent-2); transform: rotate(-45deg); }
     .who li strong { color: var(--text); font-weight: 600; }
 
+    .pricing { border-top: 1px solid var(--line); }
+    .price-card { max-width: 420px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 32px; }
+    .price-tag { display: inline-block; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 10px; }
+    .price { font-size: 3rem; font-weight: 750; letter-spacing: -.03em; line-height: 1; margin: 0 0 6px; }
+    .price span { font-size: 1rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+    .price-note { color: var(--muted); margin: 0; }
+
     .contact { text-align: center; padding: 72px 0 88px; }
     .contact-box { background: linear-gradient(180deg, rgba(124,108,255,.12), rgba(124,108,255,.03)); border: 1px solid rgba(124,108,255,.3); border-radius: 22px; padding: 56px 24px; }
     .contact .sub { margin: 0 auto 28px; }
@@ -116,15 +125,16 @@
   <main>
     <div class="wrap hero">
       <div>
+        <span class="soon">Coming soon</span>
         <span class="eyebrow">For founders who are raising</span>
         <h1>Know who read <span class="grad">which slide</span> of your pitch deck.</h1>
-        <p class="lead">Upload your deck as a PDF, share it with investors by link, and see exactly who opened it and which slides they read.</p>
+        <p class="lead">Deckster is on its way. You'll upload your deck as a PDF, share it with investors by link, and see exactly who opened it and which slides they read.</p>
         <a class="btn" href="#contact">Get in touch
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
 
-      <div class="card" role="img" aria-label="Illustration: a shared pitch deck showing which slides one investor read">
+      <div class="card" role="img" aria-label="Preview illustration: a shared pitch deck showing which slides one investor read">
         <div class="card-head"><strong>Seed deck.pdf</strong><span class="pill">Shared by link</span></div>
         <div class="reader"><span class="avatar"></span>An investor read 7 of 10 slides</div>
         <div class="slides">
@@ -145,23 +155,23 @@
 
     <section id="how">
       <div class="wrap">
-        <h2>How it works</h2>
-        <p class="sub">Three steps, no setup for the people you share with.</p>
+        <h2>How it will work</h2>
+        <p class="sub">Three steps, with no setup for the people you share with.</p>
         <div class="steps">
           <div class="step">
             <div class="num">1</div>
             <h3>Upload your deck</h3>
-            <p>Drop in your pitch deck as a PDF, the same file you already send around.</p>
+            <p>You'll drop in your pitch deck as a PDF, the same file you already send around.</p>
           </div>
           <div class="step">
             <div class="num">2</div>
             <h3>Share it by link</h3>
-            <p>Send investors a link instead of an attachment. They open it right in their browser.</p>
+            <p>You'll send investors a link instead of an attachment, and they'll open it right in their browser.</p>
           </div>
           <div class="step">
             <div class="num">3</div>
             <h3>See who read what</h3>
-            <p>Find out who opened your deck and which slides they actually read.</p>
+            <p>You'll find out who opened your deck and which slides they actually read.</p>
           </div>
         </div>
       </div>
@@ -170,7 +180,7 @@
     <section>
       <div class="wrap who">
         <div>
-          <h2>Built for founders who are raising</h2>
+          <h2>Made for founders who are raising</h2>
           <p class="sub">When you're sending your deck to investors, a little signal goes a long way.</p>
         </div>
         <ul>
@@ -181,11 +191,23 @@
       </div>
     </section>
 
+    <section class="pricing" id="pricing">
+      <div class="wrap">
+        <h2>Pricing</h2>
+        <p class="sub">One simple plan when Deckster launches.</p>
+        <div class="price-card">
+          <span class="price-tag">For one person</span>
+          <p class="price">$12 <span>a month</span></p>
+          <p class="price-note">One founder, one plan, everything included.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="contact" id="contact">
       <div class="wrap">
         <div class="contact-box">
           <h2>Raising? Let's talk.</h2>
-          <p class="sub">Questions, or want to try Deckster for your raise? Drop Ryan a line.</p>
+          <p class="sub">Deckster isn't out yet. Questions, or want to hear when it's ready? Drop Ryan a line.</p>
           <a class="btn" href="mailto:ryan.calderly@gmail.com?subject=Deckster">Email Ryan</a>
           <a class="mail" href="mailto:ryan.calderly@gmail.com?subject=Deckster">ryan.calderly@gmail.com</a>
         </div>
